@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PENANDUR 2026 - Revolusi Digital Pemasaran Bibit</title>
+    
+    <meta name="description" content="PENANDUR 2026: Digitalisasi Pemasaran Bibit Menuju Kemandirian Ekonomi Kelompok Tani Kebraon. Website terpadu berbasis CRM dengan teknologi 3D interaktif.">
+    <meta name="keywords" content="bibit tanaman, pertanian digital, kelompok tani, sawi, kangkung, bayam, selada, anggur, cabai, terong, mangga, jambu">
+    
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.2.0/model-viewer.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #10B981;
+            --primary-dark: #059669;
+            --primary-light: #D1FAE5;
+            --secondary: #F59E0B;
+            --accent: #047857;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --gray: #6B7280;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-heavy: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            --gradient: linear-gradient(135deg, var(--primary), var(--accent));
+            --gradient-secondary: linear-gradient(135deg, var(--secondary), #D97706);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .cursor {
+            position: fixed;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--primary);
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.6;
+            transition: transform 0.2s ease-out;
+        }
+
+        .cursor.hover {
+            transform: scale(2.5);
+            background: var(--secondary);
+            opacity: 0.3;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 16px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 12px 0;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            letter-spacing: 0px;
+        }
+
+        .logo-text span {
+            font-size: 11px;
+            color: var(--gray);
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-link i { 
+            font-size: 14px; 
+            opacity: 0.7; 
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-dark);
+        }
+
+        .btn-3d {
+            padding: 14px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-3d.primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-3d.secondary {
+            background: white;
+            color: var(--dark);
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-3d:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-3d.primary:hover {
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-3d.secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-3d:active {
+            transform: translateY(0);
+        }
+
+        .nav-cta {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-cta:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(17, 24, 39, 0.8), rgba(17, 24, 39, 0.9)), 
+                        url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            display: block;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            color: #D1D5DB;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--dark);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 4px;
+            margin: 16px auto 0;
+        }
+
+        .stat-card, .article-card, .testimonial-card, .tab-content {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+        }
+
+        .stats-section {
+            background-color: var(--white);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .stat-card {
+            padding: 40px 24px;
+            text-align: center;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-heavy);
+            border-color: var(--primary-light);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            color: var(--dark);
+        }
+
+        .stat-number::after {
+            content: attr(data-suffix);
+            font-size: 1.5rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .stat-text {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        .articles-section {
+            background: var(--light);
+        }
+
+        .articles-slider {
+            overflow: hidden;
+            padding: 20px 0 60px;
+        }
+
+        .slider-track {
+            display: flex;
+            gap: 24px;
+            animation: scroll 40s linear infinite;
+            width: max-content;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-344px * 3 - 24px * 3)); }
+        }
+
+        .articles-slider:hover .slider-track {
+            animation-play-state: paused;
+        }
+
+        .article-card {
+            width: 320px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .article-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .article-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .article-category {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(255,255,255,0.9);
+            color: var(--dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .article-content {
+            padding: 24px;
+        }
+
+        .article-date {
+            color: var(--gray);
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+        }
+
+        .article-title {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .article-excerpt {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .testimonials-section {
+            background: var(--white);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial-card {
+            min-width: 100%;
+            padding: 40px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            box-shadow: none;
+        }
+        
+        .testimonial-text {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--dark);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .author-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            background: #D1D5DB;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .slider-dot.active {
+            background: var(--primary);
+            transform: scale(1.5);
+        }
+
+        .consultation-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: transparent;
+            border: 1px solid #E5E7EB;
+            color: var(--gray);
+            border-radius: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tab-content {
+            padding: 40px;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #E5E7EB;
+            border-radius: 10px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+            background: var(--light);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 24px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 24px;
+            color: white;
+        }
+
+        .contact-item {
+            color: #9CA3AF;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            width: 20px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 24px;
+            margin-top: 40px;
+            color: #9CA3AF;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .shop-page {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .btn-3d {
+                width: 100%;
+                margin-bottom: 12px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero-buttons .btn-3d {
+                max-width: 280px;
+            }
+            .stat-card {
+                padding: 32px 20px;
+            }
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            .tab-content {
+                padding: 24px;
+            }
+            .consultation-tabs {
+                flex-wrap: wrap;
+            }
+            .tab-btn {
+                flex: 1;
+                text-align: center;
+                min-width: 140px;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .contact-item {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .stat-number {
+                font-size: 2rem;
+            }
+            .testimonial-text {
+                font-size: 1rem;
+            }
+            .article-card {
+                width: 280px;
+            }
+            .article-title {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo-container">
+                <i class="fas fa-leaf" style="font-size: 28px; color: var(--primary);"></i>
+                <div class="logo-text">
+                    <h1>PENANDUR</h1>
+                    <span>Agrotek 2026</span>
+                </div>
+            </div>
+
+            <div class="nav-links">
+                <a href="#home" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Beranda</a>
+                <a href="#stats" class="nav-link" data-page="home"><i class="fas fa-chart-line"></i> Statistik</a>
+                <a href="#articles" class="nav-link" data-page="home"><i class="fas fa-newspaper"></i> Artikel</a>
+                <a href="#testimonials" class="nav-link" data-page="home"><i class="fas fa-comment"></i> Testimoni</a>
+                <a href="#shop" class="nav-link" data-page="shop"><i class="fas fa-cube"></i> Katalog 3D</a>
+                <button class="nav-cta" id="shop-now-btn"><i class="fas fa-seedling"></i> Mulai Belanja</button>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div id="home-page">
+        <section class="hero" id="home">
+            <div id="particles-js"></div>
+            <div class="container hero-content">
+                <h1><span>PENANDUR 2026</span>Revolusi Digital Pemasaran Bibit</h1>
+                <p>Mendukung kemandirian Kelompok Tani Kebraon melalui platform E-Commerce cerdas berbasis 3D Interaktif dan AI Recommendation.</p>
+                <div class="hero-buttons">
+                    <button class="btn-3d primary" id="main-shop-btn"><i class="fas fa-shopping-cart"></i> Lihat Katalog Bibit</button>
+                    <button class="btn-3d secondary" id="main-consult-btn"><i class="fas fa-headset"></i> Tanya Ahli Gratis</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section" id="stats">
+            <div class="container">
+                <h2 class="section-title">Dampak & Jangkauan</h2>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div class="stat-number" data-end="35.2" data-suffix=" Juta">0</div>
+                        <div class="stat-text">Hektar Lahan Produktif</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-number" data-end="41.3" data-suffix="%">0</div>
+                        <div class="stat-text">Penyerapan Tenaga Kerja</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-seedling"></i>
+                        <div class="stat-number" data-end="598" data-suffix=" Juta">0</div>
+                        <div class="stat-text">Ton Produksi Nasional</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="articles-section" id="articles">
+            <div class="container">
+                <h2 class="section-title">Wawasan Agrikultur</h2>
+                <div class="articles-slider">
+                    <div class="slider-track">
+                        <div class="article-card">
+                            <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1592841200221-7ef6f2a5a5b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                                <span class="article-category">Teknologi</span>
+                            </div>
+                            <div class="article-content">
+                                <div class="article-date"><i class="far fa-calendar"></i> 15 Jan 2026</div>
+                                <h3 class="article-title">Revolusi Urban Farming di Perkotaan</h3>
+                                <p class="article-excerpt">Inovasi hidroponik mengubah lahan sempit menjadi kebun produktif yang efisien.</p>
+                                <a href="#" style="color: var(--primary); font-weight: 500; text-decoration: none;">Baca artikel →</a>
+                            </div>
+                        </div>
+                        <div class="article-card">
+                            <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                                <span class="article-category">Inovasi</span>
+                            </div>
+                            <div class="article-content">
+                                <div class="article-date"><i class="far fa-calendar"></i> 10 Jan 2026</div>
+                                <h3 class="article-title">Bibit Unggul Hasil Riset Lokal</h3>
+                                <p class="article-excerpt">Pengembangan bibit tahan penyakit dengan tingkat produktivitas tinggi untuk petani.</p>
+                                <a href="#" style="color: var(--primary); font-weight: 500; text-decoration: none;">Baca artikel →</a>
+                            </div>
+                        </div>
+                        <div class="article-card">
+                            <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1576045057995-568f588f82fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                                <span class="article-category">Kesehatan</span>
+                            </div>
+                            <div class="article-content">
+                                <div class="article-date"><i class="far fa-calendar"></i> 5 Jan 2026</div>
+                                <h3 class="article-title">Sayuran Organik Rumahan</h3>
+                                <p class="article-excerpt">Konsumsi sayur hasil tanam sendiri terbukti menurunkan tingkat stres di perkotaan.</p>
+                                <a href="#" style="color: var(--primary); font-weight: 500; text-decoration: none;">Baca artikel →</a>
+                            </div>
+                        </div>
+                        <div class="article-card">
+                            <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1592841200221-7ef6f2a5a5b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                                <span class="article-category">Teknologi</span>
+                            </div>
+                            <div class="article-content">
+                                <div class="article-date"><i class="far fa-calendar"></i> 15 Jan 2026</div>
+                                <h3 class="article-title">Revolusi Urban Farming di Perkotaan</h3>
+                                <p class="article-excerpt">Inovasi hidroponik mengubah lahan sempit menjadi kebun produktif yang efisien.</p>
+                                <a href="#" style="color: var(--primary); font-weight: 500; text-decoration: none;">Baca artikel →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials-section" id="testimonials">
+            <div class="container">
+                <h2 class="section-title">Apa Kata Mereka</h2>
+                <div class="testimonial-slider">
+                    <div class="testimonial-track" id="testimonial-track">
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">"Bibit dari PENANDUR tumbuh luar biasa! Saya yang pemula bisa panen sawi pertama kali dalam 35 hari. Sistem rekomendasinya sangat akurat dan membantu sekali."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">BS</div>
+                                <div class="author-info">
+                                    <h4>Budi Santoso</h4>
+                                    <p>Warga Kebraon, Surabaya</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">"Fitur 3D Viewer sangat membantu sekolah kami memvisualisasikan bentuk tanaman sebelum membelinya untuk praktek siswa di sekolah. Inovasi yang luar biasa."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">AP</div>
+                                <div class="author-info">
+                                    <h4>Agus Prasetyo</h4>
+                                    <p>Guru Biologi, Jombang</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">"Hasil panen saya meningkat 40% sejak menggunakan bibit rekomendasi dari PENANDUR. Layanan konsultasinya juga sangat responsif dan membantu."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">SD</div>
+                                <div class="author-info">
+                                    <h4>Sari Dewi</h4>
+                                    <p>Petani Milenial, Malang</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slider-nav">
+                        <div class="slider-dot active" data-slide="0"></div>
+                        <div class="slider-dot" data-slide="1"></div>
+                        <div class="slider-dot" data-slide="2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer" id="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>PENANDUR 2026</h3>
+                        <p style="color: #9CA3AF; font-size: 0.9rem; max-width: 300px;">Platform e-commerce bibit pintar untuk mendukung kemandirian pangan lokal dan kesejahteraan petani Indonesia.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Hubungi Kami</h3>
+                        <div class="contact-info">
+                            <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Kelompok Tani Kebraon, Surabaya</div>
+                            <div class="contact-item"><i class="fas fa-phone"></i> +62 823-3268-1226</div>
+                            <div class="contact-item"><i class="fas fa-envelope"></i> info@penandur.id</div>
+                            <div class="contact-item"><i class="fas fa-clock"></i> Senin - Sabtu, 08.00 - 17.00 WIB</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 PENANDUR. Dibuat dengan <span style="color: var(--primary);">❤</span> untuk Ketahanan Pangan Indonesia.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="shop-page" class="shop-page">
+        <section class="hero" style="min-height: 50vh; padding-top: 120px;" id="shop">
+            <div class="container hero-content">
+                <h1 style="font-size: 3rem; margin-bottom: 16px;">Katalog Bibit Pintar</h1>
+                <p style="font-size: 1.1rem; max-width: 600px;">Visualisasikan tanaman secara 360 derajat sebelum membeli atau gunakan AI untuk mencarikan bibit yang pas untuk lahan Anda.</p>
+            </div>
+        </section>
+
+        <section class="products-section" style="padding: 60px 0;">
+            <div class="container">
+                <h2 class="section-title">Visualisasi 3D</h2>
+                <div style="width: 100%; height: 500px; background: white; border-radius: 20px; box-shadow: var(--shadow); border: 1px solid #E5E7EB; overflow: hidden; margin: 0 auto;" id="product-viewer-3d"></div>
+                <div style="text-align: center; margin-top: 24px;">
+                    <p style="color: var(--gray); font-size: 0.9rem;"><i class="fas fa-mobile-alt"></i> Putar, zoom, atau lihat dalam AR pada perangkat yang mendukung.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="consultation-section" id="consultation" style="background: var(--light); padding: 80px 0;">
+            <div class="container">
+                <h2 class="section-title">Asisten Tanam Anda</h2>
+                <div class="consultation-tabs">
+                    <button class="tab-btn active" data-tab="recommendation"><i class="fas fa-magic"></i> AI Rekomendasi</button>
+                    <button class="tab-btn" data-tab="consultation"><i class="fas fa-headset"></i> Chat Ahli</button>
+                </div>
+                
+                <div class="tab-content active" id="recommendation-tab">
+                    <div style="text-align: center; margin-bottom: 32px;">
+                        <h3 style="font-size: 1.5rem; color: var(--dark);">Cari Bibit yang Tepat</h3>
+                        <p style="color: var(--gray);">Jawab 5 pertanyaan cepat untuk mendapatkan rekomendasi bibit terbaik.</p>
+                    </div>
+                    <div id="recommendation-questions" style="max-width: 600px; margin: 0 auto;"></div>
+                </div>
+
+                <div class="tab-content" id="consultation-tab">
+                    <div style="max-width: 600px; margin: 0 auto;">
+                        <h3 style="font-size: 1.5rem; margin-bottom: 8px;">Tanya Langsung ke Petani</h3>
+                        <p style="color: var(--gray); margin-bottom: 24px;">Pesan Anda akan langsung terhubung ke WhatsApp Kelompok Tani Kebraon.</p>
+                        <form id="consultation-form">
+                            <div style="margin-bottom: 16px;">
+                                <label>Nama Lengkap</label>
+                                <input type="text" name="nama" required placeholder="Masukkan nama Anda">
+                            </div>
+                            <div style="margin-bottom: 16px;">
+                                <label>Jenis Tanaman (Opsional)</label>
+                                <select name="tanaman">
+                                    <option value="">Pilih tanaman...</option>
+                                    <option value="sawi">Sawi Hijau</option>
+                                    <option value="kangkung">Kangkung Darat</option>
+                                    <option value="bayam">Bayam Merah</option>
+                                    <option value="selada">Selada Keriting</option>
+                                    <option value="cabai">Cabai Rawit</option>
+                                    <option value="terong">Terong Ungu</option>
+                                    <option value="anggur">Anggur Bali</option>
+                                    <option value="mangga">Mangga Gedong</option>
+                                    <option value="jambu">Jambu Air Madu</option>
+                                </select>
+                            </div>
+                            <div style="margin-bottom: 24px;">
+                                <label>Pertanyaan atau Keluhan</label>
+                                <textarea name="pertanyaan" rows="4" required placeholder="Contoh: Daun tanaman saya menguning, bagaimana solusinya?"></textarea>
+                            </div>
+                            <button type="submit" class="btn-3d primary" style="width: 100%;"><i class="fab fa-whatsapp"></i> Kirim via WhatsApp</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-bottom" style="margin-top: 0; border: none; padding-top: 0;">
+                    <p>&copy; 2026 PENANDUR. Solusi Agrotek Indonesia.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <script>
+        const state = {
+            currentPage: 'home',
+            cart: JSON.parse(localStorage.getItem('penandurCart')) || [],
+            statsAnimated: false
+        };
+
+        const cursor = document.querySelector('.cursor');
+        const navbar = document.querySelector('.navbar');
+        const homePage = document.getElementById('home-page');
+        const shopPage = document.getElementById('shop-page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const shopNowBtn = document.getElementById('shop-now-btn');
+        const mainShopBtn = document.getElementById('main-shop-btn');
+        const mainConsultBtn = document.getElementById('main-consult-btn');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        document.querySelectorAll('button, a, input, select, .stat-card, .article-card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 50, density: { enable: true, value_area: 800 } },
+                color: { value: "#10B981" },
+                shape: { type: "circle" },
+                opacity: { value: 0.4, random: true },
+                size: { value: 3, random: true },
+                line_linked: { enable: true, distance: 150, color: "#10B981", opacity: 0.15, width: 1 },
+                move: { enable: true, speed: 1.5, direction: "none", random: true, out_mode: "out" }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: { onhover: { enable: true, mode: "grab" }, onclick: { enable: true, mode: "push" } }
+            }
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        function animateStats() {
+            document.querySelectorAll('.stat-number').forEach(stat => {
+                const endValue = parseFloat(stat.getAttribute('data-end'));
+                const suffix = stat.getAttribute('data-suffix') || '';
+                let startValue = 0;
+                const increment = endValue / (2000 / 16);
+                const timer = setInterval(() => {
+                    startValue += increment;
+                    if (startValue >= endValue) {
+                        startValue = endValue;
+                        clearInterval(timer);
+                    }
+                    stat.textContent = Math.floor(startValue).toLocaleString() + suffix;
+                }, 16);
+            });
+        }
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !state.statsAnimated) {
+                    animateStats();
+                    state.statsAnimated = true;
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) statsObserver.observe(statsSection);
+
+        function initTestimonialSlider() {
+            const track = document.getElementById('testimonial-track');
+            const dots = document.querySelectorAll('.slider-dot');
+            if (!track || dots.length === 0) return;
+            
+            let currentSlide = 0;
+            const totalSlides = dots.length;
+            
+            function goToSlide(index) {
+                currentSlide = index;
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === currentSlide);
+                });
+            }
+            
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => goToSlide(index));
+            });
+            
+            setInterval(() => {
+                goToSlide((currentSlide + 1) % totalSlides);
+            }, 5000);
+        }
+
+        function initTabs() {
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    btn.classList.add('active');
+                    const tabId = btn.getAttribute('data-tab') + '-tab';
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    if (btn.getAttribute('data-tab') === 'recommendation') {
+                        loadRecommendationQuestions();
+                    }
+                });
+            });
+        }
+
+        const recommendationQuestions = [
+            {
+                question: "Berapa luas lahan yang tersedia?",
+                options: [
+                    { text: "Pot atau balkon (kurang dari 5m²)", points: { sawi: 3, selada: 3, bayam: 2, kangkung: 2 } },
+                    { text: "Pekarangan rumah (5-30m²)", points: { cabai: 3, terong: 3, kangkung: 2, sawi: 2 } },
+                    { text: "Kebun luas (lebih dari 30m²)", points: { mangga: 3, jambu: 3, anggur: 3, cabai: 2 } }
+                ]
+            },
+            {
+                question: "Tingkat pengalaman bertanam?",
+                options: [
+                    { text: "Pemula (belum pernah menanam)", points: { sawi: 3, kangkung: 3, bayam: 3, selada: 2 } },
+                    { text: "Menengah (pernah menanam beberapa kali)", points: { cabai: 3, terong: 3, selada: 2, sawi: 2 } },
+                    { text: "Lanjutan (sudah ahli)", points: { anggur: 3, mangga: 3, jambu: 3, cabai: 2 } }
+                ]
+            },
+            {
+                question: "Waktu perawatan per minggu?",
+                options: [
+                    { text: "Sedikit (1-3 jam)", points: { sawi: 3, kangkung: 3, bayam: 3, selada: 2 } },
+                    { text: "Sedang (4-7 jam)", points: { cabai: 3, terong: 3, sawi: 2, kangkung: 2 } },
+                    { text: "Banyak (8+ jam)", points: { anggur: 3, mangga: 3, jambu: 3, cabai: 2 } }
+                ]
+            },
+            {
+                question: "Tujuan utama menanam?",
+                options: [
+                    { text: "Konsumsi pribadi", points: { sawi: 3, kangkung: 3, bayam: 3, selada: 3 } },
+                    { text: "Bisnis atau dijual", points: { cabai: 3, terong: 3, anggur: 3, mangga: 2 } },
+                    { text: "Hobi dan estetika", points: { anggur: 3, jambu: 3, selada: 2, bayam: 2 } }
+                ]
+            },
+            {
+                question: "Lokasi penanaman?",
+                options: [
+                    { text: "Indoor (dalam rumah)", points: { selada: 3, sawi: 2, bayam: 2 } },
+                    { text: "Balkon atau teras", points: { kangkung: 3, cabai: 2, terong: 2, selada: 2 } },
+                    { text: "Halaman terbuka", points: { mangga: 3, jambu: 3, anggur: 3, cabai: 3, terong: 3 } }
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = [];
+
+        function loadRecommendationQuestions() {
+            const container = document.getElementById('recommendation-questions');
+            if (!container) return;
+            
+            if (currentQuestion >= recommendationQuestions.length) {
+                showRecommendationResults();
+                return;
+            }
+            
+            const q = recommendationQuestions[currentQuestion];
+            container.innerHTML = `
+                <div style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <span style="color: var(--primary); font-weight: 600; font-size: 0.9rem;">Pertanyaan ${currentQuestion + 1} dari ${recommendationQuestions.length}</span>
+                        <span style="color: var(--gray); font-size: 0.85rem;">${Math.round(((currentQuestion + 1) / recommendationQuestions.length) * 100)}%</span>
+                    </div>
+                    <div style="width: 100%; height: 4px; background: #E5E7EB; border-radius: 2px; overflow: hidden; margin-bottom: 24px;">
+                        <div style="width: ${((currentQuestion + 1) / recommendationQuestions.length) * 100}%; height: 100%; background: var(--primary); transition: width 0.3s;"></div>
+                    </div>
+                    <h3 style="font-size: 1.3rem; margin-bottom: 24px; color: var(--dark);">${q.question}</h3>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        ${q.options.map((opt, idx) => `
+                            <button class="option-btn" data-index="${idx}" style="text-align: left; padding: 16px 20px; background: white; border: 1px solid #E5E7EB; border-radius: 12px; cursor: pointer; transition: all 0.3s; font-family: inherit; font-size: 1rem;">
+                                ${opt.text}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const idx = parseInt(btn.getAttribute('data-index'));
+                    userAnswers[currentQuestion] = recommendationQuestions[currentQuestion].options[idx];
+                    currentQuestion++;
+                    loadRecommendationQuestions();
+                });
+                
+                btn.addEventListener('mouseenter', () => {
+                    btn.style.borderColor = 'var(--primary)';
+                    btn.style.backgroundColor = 'var(--primary-light)';
+                });
+                
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.borderColor = '#E5E7EB';
+                    btn.style.backgroundColor = 'white';
+                });
+            });
+        }
+
+        function showRecommendationResults() {
+            const container = document.getElementById('recommendation-questions');
+            if (!container) return;
+            
+            const scores = {
+                sawi: 0, kangkung: 0, bayam: 0, selada: 0,
+                cabai: 0, terong: 0, anggur: 0, mangga: 0, jambu: 0
+            };
+            
+            userAnswers.forEach(answer => {
+                Object.keys(answer.points).forEach(plant => {
+                    scores[plant] = (scores[plant] || 0) + answer.points[plant];
+                });
+            });
+            
+            const recommendations = Object.entries(scores)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 3);
+            
+            const plantNames = {
+                sawi: 'Bibit Sawi Hijau', kangkung: 'Bibit Kangkung Darat',
+                bayam: 'Bibit Bayam Merah', selada: 'Bibit Selada Keriting',
+                cabai: 'Bibit Cabai Rawit', terong: 'Bibit Terong Ungu',
+                anggur: 'Bibit Anggur Bali', mangga: 'Bibit Mangga Gedong',
+                jambu: 'Bibit Jambu Air Madu'
+            };
+            
+            const plantPrices = {
+                sawi: 15000, kangkung: 12000, bayam: 18000, selada: 20000,
+                cabai: 15000, terong: 18000, anggur: 35000, mangga: 50000, jambu: 45000
+            };
+            
+            container.innerHTML = `
+                <div style="background: white; padding: 32px; border-radius: 20px; border: 1px solid #E5E7EB; text-align: center;">
+                    <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--primary); margin-bottom: 16px;"></i>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 8px;">Rekomendasi Bibit Terbaik</h3>
+                    <p style="color: var(--gray); margin-bottom: 32px;">Berdasarkan jawaban Anda, berikut bibit yang paling cocok:</p>
+                    <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px;">
+                        ${recommendations.map(([plant, score]) => `
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--light); border-radius: 12px;">
+                                <div>
+                                    <h4 style="font-size: 1.1rem; margin-bottom: 4px;">${plantNames[plant]}</h4>
+                                    <p style="color: var(--gray); font-size: 0.85rem;">Kecocokan: ${score}/15</p>
+                                </div>
+                                <div>
+                                    <span style="font-weight: 700; color: var(--primary); margin-right: 16px;">Rp ${plantPrices[plant].toLocaleString('id-ID')}</span>
+                                    <button class="btn-3d primary" style="padding: 8px 20px; font-size: 0.9rem;" onclick="addToCart('${plant}')"><i class="fas fa-cart-plus"></i> Beli</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button class="btn-3d secondary" onclick="resetRecommendation()"><i class="fas fa-redo"></i> Ulangi Kuis</button>
+                </div>
+            `;
+        }
+
+        function resetRecommendation() {
+            currentQuestion = 0;
+            userAnswers = [];
+            loadRecommendationQuestions();
+        }
+
+        function addToCart(productId) {
+            const products = {
+                sawi: { name: "Bibit Sawi Hijau", price: 15000 },
+                kangkung: { name: "Bibit Kangkung Darat", price: 12000 },
+                bayam: { name: "Bibit Bayam Merah", price: 18000 },
+                selada: { name: "Bibit Selada Keriting", price: 20000 },
+                cabai: { name: "Bibit Cabai Rawit", price: 15000 },
+                terong: { name: "Bibit Terong Ungu", price: 18000 },
+                anggur: { name: "Bibit Anggur Bali", price: 35000 },
+                mangga: { name: "Bibit Mangga Gedong", price: 50000 },
+                jambu: { name: "Bibit Jambu Air Madu", price: 45000 }
+            };
+            
+            const product = products[productId];
+            if (!product) return;
+            
+            state.cart.push({ id: productId, name: product.name, price: product.price, quantity: 1 });
+            localStorage.setItem('penandurCart', JSON.stringify(state.cart));
+            
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed; bottom: 30px; right: 30px; background: var(--primary); color: white;
+                padding: 16px 24px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+                z-index: 10000; animation: slideInRight 0.3s ease-out; display: flex; align-items: center; gap: 12px;
+            `;
+            notification.innerHTML = `<i class="fas fa-check-circle"></i> ${product.name} ditambahkan ke keranjang!`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        function init3DViewer() {
+            const container = document.getElementById('product-viewer-3d');
+            if (container) {
+                container.innerHTML = `
+                    <model-viewer 
+                        src="https://modelviewer.dev/shared-assets/models/plant.glb" 
+                        auto-rotate 
+                        camera-controls 
+                        ar 
+                        ar-modes="webxr scene-viewer quick-look"
+                        environment-image="neutral" 
+                        shadow-intensity="0.6"
+                        style="width: 100%; height: 100%; background: linear-gradient(135deg, #F9FAFB, #F3F4F6);"
+                        camera-orbit="45deg 75deg 2m">
+                    </model-viewer>
+                `;
+            }
+        }
+
+        function showPage(page) {
+            homePage.style.display = 'none';
+            shopPage.style.display = 'none';
+            
+            if (page === 'home') {
+                homePage.style.display = 'block';
+                window.scrollTo(0, 0);
+            } else if (page === 'shop') {
+                shopPage.style.display = 'block';
+                window.scrollTo(0, 0);
+                setTimeout(init3DViewer, 100);
+            }
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === page) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        shopNowBtn.addEventListener('click', () => showPage('shop'));
+        mainShopBtn.addEventListener('click', () => showPage('shop'));
+        mainConsultBtn.addEventListener('click', () => {
+            showPage('shop');
+            setTimeout(() => {
+                const consultBtn = document.querySelector('.tab-btn[data-tab="consultation"]');
+                if (consultBtn) consultBtn.click();
+            }, 300);
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = link.getAttribute('data-page');
+                if (page === 'home' || page === 'shop') {
+                    showPage(page);
+                }
+            });
+        });
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const navLinksContainer = document.querySelector('.nav-links');
+            if (navLinksContainer.style.display === 'flex') {
+                navLinksContainer.style.display = 'none';
+            } else {
+                navLinksContainer.style.display = 'flex';
+            }
+        });
+
+        document.getElementById('consultation-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const nama = formData.get('nama') || '';
+            const tanaman = formData.get('tanaman') || '';
+            const pertanyaan = formData.get('pertanyaan') || '';
+            
+            const message = `*KONSULTASI PENANDUR 2026*%0A%0A` +
+                `Nama: ${nama}%0A` +
+                `Tanaman: ${tanaman}%0A` +
+                `Pertanyaan: ${pertanyaan}%0A%0A` +
+                `_Pesan ini dikirim dari website PENANDUR_`;
+            
+            window.open(`https://wa.me/6282332681226?text=${encodeURIComponent(message)}`, '_blank');
+            
+            const successMsg = document.createElement('div');
+            successMsg.style.cssText = `
+                position: fixed; top: 100px; right: 30px; background: var(--primary); color: white;
+                padding: 16px 24px; border-radius: 12px; z-index: 10000; animation: slideInRight 0.3s ease-out;
+            `;
+            successMsg.innerHTML = '<i class="fas fa-check-circle"></i> Konsultasi terkirim! WhatsApp akan terbuka.';
+            document.body.appendChild(successMsg);
+            
+            setTimeout(() => {
+                successMsg.style.animation = 'slideOutRight 0.3s ease-out';
+                setTimeout(() => successMsg.remove(), 300);
+            }, 3000);
+            
+            e.target.reset();
+        });
+
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+            @media (max-width: 768px) {
+                .nav-links {
+                    display: none;
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    width: 100%;
+                    background: white;
+                    flex-direction: column;
+                    padding: 24px;
+                    gap: 20px;
+                    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+                    border-bottom: 1px solid #E5E7EB;
+                }
+                .nav-links .nav-cta {
+                    width: 100%;
+                    text-align: center;
+                }
+                .slider-track {
+                    animation: scroll 35s linear infinite;
+                }
+                @keyframes scroll {
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(calc(-304px * 3 - 24px * 3)); }
+                }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTestimonialSlider();
+            initTabs();
+            loadRecommendationQuestions();
+            
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.utils.toArray('.stat-card, .article-card, .testimonial-card').forEach(el => {
+                gsap.from(el, {
+                    scrollTrigger: { trigger: el, start: 'top 85%' },
+                    y: 30,
+                    opacity: 0,
+                    duration: 0.6,
+                    ease: 'power2.out'
+                });
+            });
+        });
+
+        window.addToCart = addToCart;
+        window.resetRecommendation = resetRecommendation;
+    </script>
+</body>
+</html>
